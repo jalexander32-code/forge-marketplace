@@ -1,1 +1,93 @@
-PLACEHOLDER_PRICING
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing & Features — Forge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forge: { navy: '#0F172A', dark: '#1E293B', orange: '#F97316', amber: '#F59E0B' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(16px); }
+        .gradient-text { background: linear-gradient(90deg, #F97316, #F59E0B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="bg-forge-navy text-slate-100 font-sans">
+    <header class="fixed top-0 w-full z-50 glass border-b border-slate-700/50">
+        <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="imagine_images/logo.jpg" alt="Forge" class="w-10 h-10 rounded-lg object-cover">
+                <span class="text-2xl font-bold">Forge</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+                <a href="index.html#browse" class="hover:text-forge-orange">Browse</a>
+                <a href="about.html" class="hover:text-forge-orange">About</a>
+                <a href="pricing.html" class="text-forge-orange">Pricing</a>
+            </nav>
+            <a href="index.html#submit" class="bg-forge-orange hover:bg-orange-500 text-white px-5 py-2 rounded-lg text-sm font-semibold">Submit</a>
+        </div>
+    </header>
+    <main class="pt-28 pb-20 px-6">
+        <div class="max-w-5xl mx-auto text-center mb-16">
+            <h1 class="text-5xl font-extrabold mb-4">Monetize <span class="gradient-text">without the cut</span></h1>
+            <p class="text-xl text-slate-300 max-w-2xl mx-auto">Free listings forever. Zero platform fee on downloads. Pay only if you want more visibility or developer tools.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <div class="bg-forge-dark rounded-3xl p-8 border border-slate-700">
+                <h2 class="text-2xl font-bold mb-2">Free</h2>
+                <p class="text-4xl font-extrabold mb-6">$0</p>
+                <ul class="space-y-3 text-slate-300 text-sm mb-8">
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-green-400"></i> Unlimited free listings</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-green-400"></i> 0% platform fee</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-green-400"></i> Basic listing page</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-green-400"></i> Direct download / open links</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-green-400"></i> Standard review (usually &lt;24h)</li>
+                </ul>
+                <a href="index.html#submit" class="block text-center border border-slate-600 py-3 rounded-xl hover:bg-slate-800 transition">Submit free</a>
+            </div>
+            <div class="bg-forge-dark rounded-3xl p-8 border-2 border-forge-orange relative">
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-forge-orange text-white text-xs font-bold px-4 py-1 rounded-full">Most popular</div>
+                <h2 class="text-2xl font-bold mb-2">Featured</h2>
+                <p class="text-4xl font-extrabold mb-1">$29<span class="text-lg font-normal text-slate-400">/week</span></p>
+                <p class="text-slate-400 text-sm mb-6">or $99/month</p>
+                <ul class="space-y-3 text-slate-300 text-sm mb-8">
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-green-400"></i> Everything in Free</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-green-400"></i> Homepage featured placement</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-green-400"></i> Category top spots</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-green-400"></i> “Recommended” badge</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-green-400"></i> Priority review</li>
+                </ul>
+                <a href="index.html#submit" class="block text-center bg-forge-orange hover:bg-orange-500 text-white py-3 rounded-xl font-semibold transition">Feature your app</a>
+            </div>
+            <div class="bg-forge-dark rounded-3xl p-8 border border-slate-700">
+                <h2 class="text-2xl font-bold mb-2">Developer</h2>
+                <p class="text-4xl font-extrabold mb-6">$19<span class="text-lg font-normal text-slate-400">/mo</span></p>
+                <ul class="space-y-3 text-slate-300 text-sm mb-8">
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-green-400"></i> Everything in Free</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-green-400"></i> Analytics (views, clicks, installs)</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-green-400"></i> Priority review</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-green-400"></i> Custom branded listing page</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-green-400"></i> Email update tools</li>
+                </ul>
+                <a href="index.html#submit" class="block text-center border border-slate-600 py-3 rounded-xl hover:bg-slate-800 transition">Start developer plan</a>
+            </div>
+        </div>
+        <div class="max-w-3xl mx-auto mt-16 text-center text-slate-400 text-sm">
+            <p>All paid features are optional. The core marketplace stays free with a 0% cut forever. Payments will be handled securely (Stripe) once live.</p>
+        </div>
+    </main>
+    <footer class="border-t border-slate-800 py-8 px-6 text-center text-slate-500 text-sm">
+        <a href="index.html" class="hover:text-white">← Back to Forge</a>
+    </footer>
+</body>
+</html>
