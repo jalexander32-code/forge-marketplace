@@ -1,1 +1,79 @@
-PLACEHOLDER_ABOUT
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — Forge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forge: { navy: '#0F172A', dark: '#1E293B', orange: '#F97316', amber: '#F59E0B' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(16px); }
+        .gradient-text { background: linear-gradient(90deg, #F97316, #F59E0B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="bg-forge-navy text-slate-100 font-sans">
+    <header class="fixed top-0 w-full z-50 glass border-b border-slate-700/50">
+        <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="imagine_images/logo.jpg" alt="Forge" class="w-10 h-10 rounded-lg object-cover">
+                <span class="text-2xl font-bold">Forge</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+                <a href="index.html#browse" class="hover:text-forge-orange">Browse</a>
+                <a href="index.html#submit" class="hover:text-forge-orange">Submit</a>
+                <a href="about.html" class="text-forge-orange">About</a>
+                <a href="pricing.html" class="hover:text-forge-orange">Pricing</a>
+            </nav>
+            <a href="index.html#submit" class="bg-forge-orange hover:bg-orange-500 text-white px-5 py-2 rounded-lg text-sm font-semibold">Submit</a>
+        </div>
+    </header>
+    <main class="pt-28 pb-20 px-6">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-5xl font-extrabold mb-6">About <span class="gradient-text">Forge</span></h1>
+            <p class="text-xl text-slate-300 mb-10">Forge exists because the official app stores have become bottlenecks. Thousands of useful, creative, and perfectly legal apps and websites are rejected every year for reasons that have nothing to do with safety or quality.</p>
+            <div class="space-y-8 text-slate-300">
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-3">The problem</h2>
+                    <p>Apple and Google control the primary channels for mobile software. Their review processes are slow, opaque, and frequently reject projects for policy reasons that change without warning. Web apps are often dismissed as "not native enough." Niche tools, privacy software, emulators, crypto wallets, adult content, political tools, and experimental software regularly get blocked or removed.</p>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-3">Our approach</h2>
+                    <p>Forge is a lightweight discovery and distribution layer. We list apps and websites that meet three simple tests: they work, they are honestly described, and they are not malware or illegal. We take no cut of revenue. We don't require exclusive deals. Developers keep the direct relationship with their users.</p>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-3">What we support</h2>
+                    <ul class="list-disc list-inside space-y-2 text-slate-400">
+                        <li>Android APKs (sideload)</li>
+                        <li>iOS apps via AltStore / AltStore PAL / sideloading</li>
+                        <li>Progressive Web Apps</li>
+                        <li>Full websites and web applications</li>
+                        <li>Desktop software</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-3">Who it's for</h2>
+                    <p>Independent developers, small teams, open-source projects, and anyone building software that doesn't fit the business models or content policies of the major platforms. If your project is useful to someone and the big stores said no, it belongs here.</p>
+                </div>
+            </div>
+            <div class="mt-12 p-8 bg-forge-dark rounded-2xl border border-slate-700 text-center">
+                <h3 class="text-xl font-semibold mb-3">Ready to list your work?</h3>
+                <a href="index.html#submit" class="inline-block bg-forge-orange hover:bg-orange-500 text-white px-6 py-3 rounded-xl font-semibold">Submit an App</a>
+            </div>
+        </div>
+    </main>
+    <footer class="border-t border-slate-800 py-8 px-6 text-center text-slate-500 text-sm">
+        <a href="index.html" class="hover:text-white">← Back to Forge</a>
+    </footer>
+</body>
+</html>
