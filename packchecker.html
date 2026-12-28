@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Packchecker — Apptism</title>
+    <meta name="description" content="Install Packchecker from Apptism. It is a free web app, not an App Store or Play Store download.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        apptism: { navy: '#0F172A', dark: '#1E293B', orange: '#F97316', amber: '#F59E0B' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(16px); }
+        .gradient-text { background: linear-gradient(90deg, #F97316, #F59E0B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="bg-apptism-navy text-slate-100 font-sans">
+    <header class="fixed top-0 w-full z-50 glass border-b border-slate-700/50">
+        <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-bold tracking-tight">Apptism</a>
+            <a href="index.html#browse" class="text-sm font-medium hover:text-apptism-orange">Browse</a>
+        </div>
+    </header>
+    <main class="max-w-3xl mx-auto px-6 pt-28 pb-16">
+        <p class="text-sm text-apptism-amber mb-3">Free · Web app · No store account</p>
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Get <span class="gradient-text">Packchecker</span></h1>
+        <p class="text-lg text-slate-300 mb-8">Packchecker installs onto the phone home screen from Apptism. There is no App Store or Play Store file, and no fee. It opens full screen, like any other app.</p>
+        <a href="https://packchecker.co.uk" class="inline-block bg-apptism-orange hover:bg-orange-500 text-white px-6 py-3 rounded-xl font-semibold">Open Packchecker</a>
+        <div class="mt-10 grid gap-4">
+            <article class="bg-apptism-dark rounded-2xl border border-slate-700 p-6">
+                <h2 class="text-xl font-bold mb-2">Android</h2>
+                <p class="text-slate-300">Open Packchecker in Chrome. Tap Install app. If that button is not there yet, use the browser menu and choose Install app or Add to Home screen.</p>
+            </article>
+            <article class="bg-apptism-dark rounded-2xl border border-slate-700 p-6">
+                <h2 class="text-xl font-bold mb-2">iPhone</h2>
+                <p class="text-slate-300">Open Packchecker in Safari. Tap Share, then Add to Home Screen. Apple does not allow another website to drop an app file onto an iPhone.</p>
+            </article>
+        </div>
+        <p class="mt-8 text-sm text-slate-400">Listed on Apptism because it works in the browser and is not carried by the big stores. It reads what is printed on a pack. It is not a religious ruling.</p>
+    </main>
+</body>
+</html>
