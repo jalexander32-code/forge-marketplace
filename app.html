@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App details — Apptism</title>
+    <meta name="description" content="App details on Apptism, the independent marketplace for apps and websites.">
+    <meta property="og:url" content="https://apptism.co.uk">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        apptism: {
+                            navy: '#0F172A',
+                            dark: '#1E293B',
+                            orange: '#F97316',
+                            amber: '#F59E0B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(16px); }
+        .gradient-text { background: linear-gradient(90deg, #F97316, #F59E0B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+    <script src="apps.js"></script>
+</head>
+<body class="bg-apptism-navy text-slate-100 font-sans">
+    <header class="fixed top-0 w-full z-50 glass border-b border-slate-700/50">
+        <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <span class="text-2xl font-bold tracking-tight">Apptism</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+                <a href="index.html#browse" class="hover:text-apptism-orange transition">Browse</a>
+                <a href="about.html" class="hover:text-apptism-orange transition">About</a>
+                <a href="pricing.html" class="hover:text-apptism-orange transition">Pricing</a>
+            </nav>
+            <a href="index.html#submit" class="bg-apptism-orange hover:bg-orange-500 text-white px-5 py-2 rounded-lg text-sm font-semibold transition">Submit</a>
+        </div>
+    </header>
+    <main class="pt-28 pb-16 px-6">
+        <div class="max-w-4xl mx-auto">
+            <a href="index.html#browse" class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition mb-8"><i class="fa-solid fa-arrow-left"></i> Back to the app library</a>
+            <div id="app-detail">
+                <noscript>
+                    <div class="bg-apptism-dark rounded-2xl border border-slate-700 p-8 text-center">
+                        <h1 class="text-3xl font-bold mb-3">App details need JavaScript</h1>
+                        <p class="text-slate-300 mb-6">Turn on JavaScript to see this app, or browse the library.</p>
+                        <a href="index.html#browse" class="inline-block bg-apptism-orange hover:bg-orange-500 text-white px-6 py-3 rounded-xl font-semibold">Browse apps</a>
+                    </div>
+                </noscript>
+            </div>
+        </div>
+    </main>
+    <footer class="border-t border-slate-800 py-12 px-6 text-center text-slate-500 text-sm">
+        <p class="text-sm text-slate-400 mt-4">Official site: <a href="https://apptism.co.uk" class="text-apptism-orange hover:underline">apptism.co.uk</a></p>
+        <a href="about.html" class="hover:text-white mx-2">About</a>
+        <a href="pricing.html" class="hover:text-white mx-2">Pricing</a>
+    </footer>
+    <script>
+    (function () {
+        var root = document.getElementById("app-detail");
+
+        function esc(value) {
+            return String(value == null ? "" : value)
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+
+        function safeHref(href) {
+            var h = String(href || "");
+            if (/^(https:\/\/|http:\/\/)/i.test(h)) return h;
+            if (/^[a-z0-9_./?=&%#-]+$/i.test(h) && !/^\/\//.test(h)) return h;
+            return "#";
+        }
+
+        function setMeta(name, content) {
+            var el = document.querySelector('meta[name="' + name + '"]');
+            if (!el) {
+                el = document.createElement("meta");
+                el.setAttribute("name", name);
+                document.head.appendChild(el);
+            }
+            el.setAttribute("content", content);
+        }
+
+        function pill(text) {
+            return '<span class="px-2 py-1 rounded-full bg-slate-800 border border-slate-600">' + esc(text) + '</span>';
+        }
+
+        function notFound(id) {
+            document.title = "App not found — Apptism";
+            setMeta("description", "That app is not listed on Apptism.");
+            setMeta("robots", "noindex");
+            var detail = id
+                ? 'We could not find an app with the id <span class="text-slate-200 font-mono">' + esc(id) + '</span>.'
+                : "No app was specified.";
+            root.innerHTML =
+                '<div class="bg-apptism-dark rounded-2xl border border-slate-700 p-8 md:p-12 text-center" data-state="not-found">' +
+                    '<div class="text-5xl text-apptism-orange mb-5"><i class="fa-solid fa-magnifying-glass"></i></div>' +
+                    '<h1 class="text-3xl md:text-4xl font-extrabold mb-3">App not found</h1>' +
+                    '<p class="text-slate-300 mb-8">' + detail + ' It may have been removed, or the link may be incomplete.</p>' +
+                    '<a href="index.html#browse" class="inline-block bg-apptism-orange hover:bg-orange-500 text-white px-6 py-3 rounded-xl font-semibold transition">Back to the app library</a>' +
+                '</div>';
+        }
+
+        function actionButton(app) {
+            var a = app.action || { label: "Visit " + app.name, href: app.url, external: true };
+            var ext = a.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+            var icon = a.type === "install" ? "fa-solid fa-download" : "fa-solid fa-arrow-up-right-from-square";
+            return '<a href="' + esc(safeHref(a.href)) + '"' + ext + ' class="inline-flex items-center gap-2 bg-apptism-orange hover:bg-orange-500 text-white px-6 py-3 rounded-xl font-semibold transition"><i class="' + icon + '"></i> ' + esc(a.label) + '</a>';
+        }
+
+        function installSection(app) {
+            if (!app.install) return "";
+            var steps = (app.install.steps || []).map(function (s) {
+                return '<article class="bg-apptism-navy/60 rounded-2xl border border-slate-700 p-6">' +
+                    '<h3 class="text-lg font-bold mb-2">' + esc(s.platform) + '</h3>' +
+                    '<p class="text-slate-300">' + esc(s.text) + '</p>' +
+                '</article>';
+            }).join("");
+            var open = app.url
+                ? '<a href="' + esc(safeHref(app.url)) + '" class="inline-block bg-slate-800 hover:bg-slate-700 border border-slate-600 px-5 py-2 rounded-lg text-sm font-semibold transition">' + esc(app.install.openLabel || ("Open " + app.name)) + '</a>'
+                : "";
+            return '<section class="bg-apptism-dark rounded-2xl border border-slate-700 p-6 md:p-8 mt-8" aria-labelledby="install-heading">' +
+                '<h2 id="install-heading" class="text-2xl font-bold mb-3">Install ' + esc(app.name) + ' to your home screen</h2>' +
+                (app.install.intro ? '<p class="text-slate-300 mb-6">' + esc(app.install.intro) + '</p>' : "") +
+                '<div class="grid gap-4 md:grid-cols-2">' + steps + '</div>' +
+                (open ? '<div class="mt-6">' + open + '</div>' : "") +
+                (app.install.note ? '<p class="mt-6 text-sm text-slate-400">' + esc(app.install.note) + '</p>' : "") +
+            '</section>';
+        }
+
+        function screenshotsSection(app) {
+            var shots = app.screenshots || [];
+            if (!shots.length) return "";
+            return '<section class="mt-8" aria-labelledby="screens-heading">' +
+                '<h2 id="screens-heading" class="text-2xl font-bold mb-4">Screenshots</h2>' +
+                '<div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3">' + shots.map(function (s) {
+                    var src = typeof s === "string" ? s : s.src;
+                    var alt = typeof s === "string" ? app.name + " screenshot" : (s.alt || app.name + " screenshot");
+                    return '<img src="' + esc(safeHref(src)) + '" alt="' + esc(alt) + '" loading="lazy" class="rounded-2xl border border-slate-700 w-full">';
+                }).join("") + '</div>' +
+            '</section>';
+        }
+
+        function infoRow(label, value) {
+            if (!value) return "";
+            return '<div class="flex justify-between gap-4 py-3 border-b border-slate-700/60 last:border-0">' +
+                '<dt class="text-slate-400">' + esc(label) + '</dt>' +
+                '<dd class="text-right text-slate-200">' + esc(value) + '</dd>' +
+            '</div>';
+        }
+
+        function render(app) {
+            document.title = app.name + " — Apptism";
+            setMeta("description", app.summary || app.description || (app.name + " on Apptism."));
+            var icon = app.icon || {};
+            var iconHtml = icon.src
+                ? '<img src="' + esc(safeHref(icon.src)) + '" alt="' + esc(app.name) + ' icon" class="w-20 h-20 md:w-24 md:h-24 rounded-2xl object-cover border border-slate-700">'
+                : '<div class="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-gradient-to-br from-apptism-orange to-apptism-amber flex items-center justify-center text-white text-3xl shrink-0" aria-hidden="true">' +
+                    (icon.icon ? '<i class="' + esc(icon.icon) + '"></i>' : '<span class="font-extrabold">' + esc(icon.text || app.name.slice(0, 2)) + '</span>') +
+                  '</div>';
+            var rating = app.rating ? '<span class="text-sm text-apptism-amber whitespace-nowrap"><i class="fa-solid fa-star"></i> ' + esc(app.rating) + '</span>' : "";
+            var tags = (app.tags || []).map(pill).join("");
+            var site = app.url
+                ? '<a href="' + esc(safeHref(app.url)) + '" target="_blank" rel="noopener noreferrer" class="text-apptism-orange hover:underline break-all">' + esc(app.url.replace(/^https?:\/\//, "")) + '</a>'
+                : "";
+
+            root.innerHTML =
+                '<article data-state="found" data-app-id="' + esc(app.id) + '">' +
+                    '<div class="bg-apptism-dark rounded-2xl border border-slate-700 p-6 md:p-8">' +
+                        '<div class="flex flex-col sm:flex-row gap-6 sm:items-center">' +
+                            iconHtml +
+                            '<div class="flex-1 min-w-0">' +
+                                '<div class="flex items-start justify-between gap-3">' +
+                                    '<h1 class="text-3xl md:text-4xl font-extrabold">' + esc(app.name) + '</h1>' +
+                                    rating +
+                                '</div>' +
+                                '<p class="text-slate-400 mt-1">by ' + esc(app.developer || app.name) + '</p>' +
+                                '<div class="flex flex-wrap gap-2 text-xs text-slate-300 mt-3">' + tags + '</div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<p class="text-lg text-slate-300 mt-6">' + esc(app.summary || "") + '</p>' +
+                        '<div class="mt-6 flex flex-wrap gap-3 items-center">' + actionButton(app) + '</div>' +
+                    '</div>' +
+                    '<div class="grid gap-8 md:grid-cols-3 mt-8">' +
+                        '<section class="md:col-span-2 bg-apptism-dark rounded-2xl border border-slate-700 p-6 md:p-8" aria-labelledby="about-heading">' +
+                            '<h2 id="about-heading" class="text-2xl font-bold mb-3">About this app</h2>' +
+                            '<p class="text-slate-300 leading-relaxed">' + esc(app.description || app.summary || "") + '</p>' +
+                        '</section>' +
+                        '<aside class="bg-apptism-dark rounded-2xl border border-slate-700 p-6" aria-labelledby="info-heading">' +
+                            '<h2 id="info-heading" class="text-xl font-bold mb-2">Details</h2>' +
+                            '<dl class="text-sm">' +
+                                infoRow("Developer", app.developer) +
+                                infoRow("Category", app.category) +
+                                infoRow("Platforms", (app.platforms || []).join(", ")) +
+                                infoRow("Price", app.price) +
+                                (site ? '<div class="flex justify-between gap-4 py-3"><dt class="text-slate-400">Website</dt><dd class="text-right">' + site + '</dd></div>' : "") +
+                            '</dl>' +
+                        '</aside>' +
+                    '</div>' +
+                    screenshotsSection(app) +
+                    installSection(app) +
+                '</article>';
+        }
+
+        var params = new URLSearchParams(window.location.search);
+        var id = params.get("id");
+        var app = typeof window.APPTISM_findApp === "function" ? window.APPTISM_findApp(id) : null;
+        if (app) render(app); else notFound(id);
+    })();
+    </script>
+</body>
+</html>
